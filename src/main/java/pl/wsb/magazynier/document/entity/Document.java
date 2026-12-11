@@ -4,12 +4,21 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import pl.wsb.magazynier.account.domain.UserAccount;
+import pl.wsb.magazynier.contractor.entity.Contractor;
+import pl.wsb.magazynier.location.entity.StorageLocation;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "documents")
@@ -22,8 +31,9 @@ public class Document {
     @Column(name = "document_number", nullable = false, unique = true, length = 30)
     private String documentNumber;
 
-    @Column(name = "definition_code", nullable = false, length = 10)
-    private String definitionCode;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "document_definition_id", nullable = false)
+    private DocumentDefinition definition;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", nullable = false, length = 20)
@@ -32,73 +42,47 @@ public class Document {
     @Column(name = "issue_date", nullable = false)
     private LocalDate issueDate;
 
-    @Column(name = "product_sku", nullable = false, length = 50)
-    private String productSku;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "source_location_id")
+    private StorageLocation sourceLocation;
 
-    @Column(name = "quantity", nullable = false)
-    private Long quantity;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "target_location_id")
+    private StorageLocation targetLocation;
 
-    @Column(name = "source_location_code", length = 30)
-    private String sourceLocationCode;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "contractor_id")
+    private Contractor contractor;
 
-    @Column(name = "target_location_code", length = 30)
-    private String targetLocationCode;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_account_id", nullable = false)
+    private UserAccount createdBy;
 
-    @Column(name = "contractor_code", length = 30)
-    private String contractorCode;
+    @OneToMany(mappedBy = "document")
+    private List<DocumentLine> lines = new ArrayList<>();
 
     protected Document() {
     }
 
-    public Document(String documentNumber, String definitionCode, DocumentStatus status, LocalDate issueDate, String productSku, Long quantity, String sourceLocationCode, String targetLocationCode, String contractorCode) {
+    public Document(String documentNumber, DocumentDefinition definition, DocumentStatus status, LocalDate issueDate, StorageLocation sourceLocation, StorageLocation targetLocation, Contractor contractor, UserAccount createdBy) {
         this.documentNumber = documentNumber;
-        this.definitionCode = definitionCode;
+        this.definition = definition;
         this.status = status;
         this.issueDate = issueDate;
-        this.productSku = productSku;
-        this.quantity = quantity;
-        this.sourceLocationCode = sourceLocationCode;
-        this.targetLocationCode = targetLocationCode;
-        this.contractorCode = contractorCode;
+        this.sourceLocation = sourceLocation;
+        this.targetLocation = targetLocation;
+        this.contractor = contractor;
+        this.createdBy = createdBy;
     }
 
-    public Long getId() {
-        return id;
-    }
-
-    public String getDocumentNumber() {
-        return documentNumber;
-    }
-
-    public String getDefinitionCode() {
-        return definitionCode;
-    }
-
-    public DocumentStatus getStatus() {
-        return status;
-    }
-
-    public LocalDate getIssueDate() {
-        return issueDate;
-    }
-
-    public String getProductSku() {
-        return productSku;
-    }
-
-    public Long getQuantity() {
-        return quantity;
-    }
-
-    public String getSourceLocationCode() {
-        return sourceLocationCode;
-    }
-
-    public String getTargetLocationCode() {
-        return targetLocationCode;
-    }
-
-    public String getContractorCode() {
-        return contractorCode;
-    }
+    public Long getId() { return id; }
+    public String getDocumentNumber() { return documentNumber; }
+    public DocumentDefinition getDefinition() { return definition; }
+    public DocumentStatus getStatus() { return status; }
+    public LocalDate getIssueDate() { return issueDate; }
+    public StorageLocation getSourceLocation() { return sourceLocation; }
+    public StorageLocation getTargetLocation() { return targetLocation; }
+    public Contractor getContractor() { return contractor; }
+    public UserAccount getCreatedBy() { return createdBy; }
+    public List<DocumentLine> getLines() { return lines; }
 }

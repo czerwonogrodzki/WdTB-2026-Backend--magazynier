@@ -29,10 +29,11 @@ insert into storage_locations (code, zone, location_type, max_weight_kg, active)
     ('A-02-01', 'Regał C', 'SHELF', 150.00, false);
 
 -- ===== LAB 02 · contractors =====
-insert into contractors (code, name, tax_id, contractor_type, street, city, postal_code, country) values
-    ('HUR', 'Hurtownia Sp. z o.o.', '4117720568', 'SUPPLIER', 'ul. Hurtowniana 7', 'Warszawa', '02-000', 'Polska'),
-    ('BUD', 'Budowniczy Sp. z o.o.', '5139360534', 'CUSTOMER', 'ul. Budowlana 5', 'Poznań', '60-000', 'Polska'),
-    ('KON', 'Kontrahent S.A.', '6612266689', 'BOTH', 'ul. Kontrahentowa 40', 'Wrocław', '50-000', 'Polska');
+-- ===== LAB 03: user_account_id = konto partnera =====
+insert into contractors (code, name, tax_id, contractor_type, street, city, postal_code, country, user_account_id) values
+    ('HUR', 'Hurtownia Sp. z o.o.', '4117720568', 'SUPPLIER', 'ul. Hurtowniana 7', 'Warszawa', '02-000', 'Polska', null),
+    ('BUD', 'Budowniczy Sp. z o.o.', '5139360534', 'CUSTOMER', 'ul. Budowlana 5', 'Poznań', '60-000', 'Polska', null),
+    ('KON', 'Kontrahent S.A.', '6612266689', 'BOTH', 'ul. Kontrahentowa 40', 'Wrocław', '50-000', 'Polska', 3);
 
 -- ===== LAB 02 · document_definitions =====
 insert into document_definitions (code, name, movement_type, number_prefix, requires_contractor, active) values
@@ -44,13 +45,27 @@ insert into document_definitions (code, name, movement_type, number_prefix, requ
     ('INW', 'Korekta inwentaryzacyjna', 'ADJUSTMENT', 'INW', false, true);
 
 -- ===== LAB 02 · documents =====
-insert into documents (document_number, definition_code, status, issue_date, product_sku, quantity, source_location_code, target_location_code, contractor_code) values
-    ('PZ/2026/001', 'PZ', 'APPROVED', '2026-10-01', '00001', 40, null, 'PRZYJECIA', 'HUR'),
-    ('PZ/2026/002', 'PZ', 'APPROVED', '2026-10-01', '00003', 960000, null, 'P-01-01', 'HUR'),
-    ('PZ/2026/003', 'PZ', 'DRAFT', '2026-10-02', '00002', 2000, null, 'A-01-02', 'KON'),
-    ('MM/2026/001', 'MM', 'APPROVED', '2026-10-02', '00001', 30, 'PRZYJECIA', 'A-01-01', null),
-    ('WZ/2026/001', 'WZ', 'APPROVED', '2026-10-05', '00001', 5, 'A-01-01', null, 'BUD'),
-    ('PZR/2026/001', 'PZR', 'APPROVED', '2026-10-08', '00001', 1, null, 'A-01-01', 'BUD'),
-    ('INW/2026/001', 'INW', 'APPROVED', '2026-10-15', '00002', 12, 'A-01-02', null, null),
-    ('WZ/2026/002', 'WZ', 'DRAFT', '2026-10-20', '00003', 250000, 'P-01-01', null, 'KON'),
-    ('WZ/2026/003', 'WZ', 'CANCELLED', '2026-10-21', '00002', 100, 'A-01-02', null, 'BUD');
+-- ===== LAB 03: klucze obce zamiast kodów =====
+insert into documents (document_number, document_definition_id, status, issue_date, source_location_id, target_location_id, contractor_id, user_account_id) values
+    ('PZ/2026/001',  1, 'APPROVED',  '2026-10-01', null, 1,    1,    5),
+    ('PZ/2026/002',  1, 'APPROVED',  '2026-10-01', null, 4,    1,    5),
+    ('PZ/2026/003',  1, 'DRAFT',     '2026-10-02', null, 3,    3,    6),
+    ('MM/2026/001',  5, 'APPROVED',  '2026-10-02', 1,    2,    null, 5),
+    ('WZ/2026/001',  4, 'APPROVED',  '2026-10-05', 2,    null, 2,    6),
+    ('PZR/2026/001', 3, 'APPROVED',  '2026-10-08', null, 2,    2,    7),
+    ('INW/2026/001', 6, 'APPROVED',  '2026-10-15', 3,    null, null, 5),
+    ('WZ/2026/002',  4, 'DRAFT',     '2026-10-20', 4,    null, 3,    6),
+    ('WZ/2026/003',  4, 'CANCELLED', '2026-10-21', 3,    null, 2,    7);
+
+-- ===== LAB 03 · document_lines =====
+insert into document_lines (document_id, line_no, product_id, quantity) values
+    (1, 1, 1, 27),
+    (1, 2, 2, 745),
+    (2, 1, 3, 87647),
+    (3, 1, 2, 1634),
+    (4, 1, 1, 42),
+    (5, 1, 1, 7),
+    (6, 1, 1, 2),
+    (7, 1, 2, 45),
+    (8, 1, 3, 257356),
+    (9, 1, 2, 108);

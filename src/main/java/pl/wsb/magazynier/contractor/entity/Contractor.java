@@ -5,10 +5,14 @@ import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import pl.wsb.magazynier.account.domain.UserAccount;
 
 @Entity
 @Table(name = "contractors")
@@ -34,15 +38,20 @@ public class Contractor {
     @Embedded
     private Address address;
 
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_account_id")
+    private UserAccount account;
+
     protected Contractor() {
     }
 
-    public Contractor(String code, String name, String taxId, ContractorType contractorType, Address address) {
+    public Contractor(String code, String name, String taxId, ContractorType contractorType, Address address, UserAccount account) {
         this.code = code;
         this.name = name;
         this.taxId = taxId;
         this.contractorType = contractorType;
         this.address = address;
+        this.account = account;
     }
 
     public Long getId() { return id; }
@@ -51,4 +60,5 @@ public class Contractor {
     public String getTaxId() { return taxId; }
     public ContractorType getContractorType() { return contractorType; }
     public Address getAddress() { return address; }
+    public UserAccount getAccount() { return account; }
 }
