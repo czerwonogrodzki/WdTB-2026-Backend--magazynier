@@ -57,7 +57,10 @@
     <ul>
       <li><b>LAB 01:</b>Zmiana nazwy projektu, dodanie kont zespołu, uzupełnienie wizytówki</li>
       <li><b>LAB 03:</b>Pozycje dokumentu w osobnej tabeli <code>document_lines</code>, dokument wskazuje definicję, lokalizacje, kontrahenta i wystawiającego (<code>UserAccount</code>), kontrahent ma opcjonalne konto partnera (<code>@OneToOne</code>), repozytorium <code>DocumentLineRepository</code></li>
-    </ul>
+      <li><b>LAB 04:</b> Repozytoria dla towarów, lokalizacji, dokumentów i pozycji dokumentów oraz pytania inwestora:
+        P1 ruchy towaru o podanym SKU od najnowszego (<code>DocumentLineRepository</code>),
+        P2 lokalizacje, z których wydano towar w podanym okresie (<code>StorageLocationRepository</code>),
+        P3 obrót każdym towarem: liczba ruchów i łączna ilość (<code>ProductRepository</code>, projekcja <code>ProductTurnover</code>)</li>    </ul>
     <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
   </section>
 
